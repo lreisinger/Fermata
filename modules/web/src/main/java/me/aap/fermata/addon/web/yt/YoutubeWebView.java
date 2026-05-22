@@ -146,8 +146,15 @@ public class YoutubeWebView extends FermataWebView {
 	}
 
 	protected boolean requestFullScreen() {
-		loadUrl("javascript: var v = document.querySelector('video');\n" +
-				"if ('webkitRequestFullscreen' in v) v.webkitRequestFullscreen();\n" +
+		// When enabled, fullscreen YouTube's player container so its controls overlay
+		// (including the CC/subtitles button) is kept; otherwise the bare <video> element.
+		String selector = getAddon().nativeFullScreen()
+				? "document.querySelector('#movie_player') || document.querySelector('.html5-video-player')"
+						+ " || document.querySelector('video')"
+				: "document.querySelector('video')";
+		loadUrl("javascript: var v = " + selector + ";\n" +
+				"if (v == null) " + JS_EVENT + "(" + JS_ERR + ", 'Player element not found');\n" +
+				"else if ('webkitRequestFullscreen' in v) v.webkitRequestFullscreen();\n" +
 				"else if ('requestFullscreen' in v) v.requestFullscreen();\n" +
 				"else " + JS_EVENT + "(" + JS_ERR + ", 'Method requestFullscreen not found in ' + v);");
 		return true;

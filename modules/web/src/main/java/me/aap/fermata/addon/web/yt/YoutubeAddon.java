@@ -42,6 +42,8 @@ public class YoutubeAddon extends WebBrowserAddon implements PreferenceStore.Lis
 	private static final Pref<BooleanSupplier> YT_OPEN_ON_START = Pref.b("YT_OPEN_ON_START", false);
 	private static final Pref<BooleanSupplier> YT_AUTO_HIGHEST_QUALITY =
 			Pref.b("YT_AUTO_HIGHEST_QUALITY", false);
+	private static final Pref<BooleanSupplier> YT_NATIVE_FULLSCREEN =
+			Pref.b("YT_NATIVE_FULLSCREEN", false);
 	private static final Pref<BooleanSupplier> YT_SKIP_ADD = AUTO ? Pref.b("YT_SKIP_ADD", true) : null;
 	private boolean ignorePrefChange;
 
@@ -99,6 +101,12 @@ public class YoutubeAddon extends WebBrowserAddon implements PreferenceStore.Lis
 			o.store = getPreferenceStore();
 			o.pref = YT_AUTO_HIGHEST_QUALITY;
 			o.title = R.string.auto_highest_video_quality;
+			o.visibility = visibility;
+		});
+		set.addBooleanPref(o -> {
+			o.store = getPreferenceStore();
+			o.pref = YT_NATIVE_FULLSCREEN;
+			o.title = R.string.yt_native_fullscreen;
 			o.visibility = visibility;
 		});
 
@@ -167,6 +175,10 @@ public class YoutubeAddon extends WebBrowserAddon implements PreferenceStore.Lis
 
 	boolean autoHighestQuality() {
 		return getPreferenceStore().getBooleanPref(YT_AUTO_HIGHEST_QUALITY);
+	}
+
+	boolean nativeFullScreen() {
+		return getPreferenceStore().getBooleanPref(YT_NATIVE_FULLSCREEN);
 	}
 
 	boolean autoHighestQualityChanged(List<Pref<?>> prefs) {
